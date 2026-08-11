@@ -33,13 +33,28 @@ cpp-oop-library-management-system/
 
 ## How to Build & Run
 
+Requires a C++17-compatible compiler (GCC 9+ or Clang 10+).
+
 ```bash
+# Build using the provided makefile
 make
+
+# Equivalent direct compile (all source files)
+g++ -std=c++17 -O2 -Wall -o main main.cpp Book.cpp BookList.cpp User.cpp Library.cpp
+```
+
+Run a test case by piping its number to the binary:
+
+```bash
 echo "1" | ./main    # Add users, print details
 echo "2" | ./main    # Add books, check revenue
 echo "3" | ./main    # Borrow a book
 # ...
 ```
+
+No external libraries required — standard library only.
+
+> **Current status:** `Book.h`/`Book.cpp`, `BookList.h`/`BookList.cpp`, `User.h`/`User.cpp`, `Library.h`/`Library.cpp`, and `makefile` are currently empty placeholder files in this repository (only `main.cpp` has content). As a result, neither `make` nor the direct `g++` command above will compile yet — both fail with "unknown type name" errors for `Book`, `User`, and `Library` since those classes aren't implemented. The commands above are the correct invocations to use once the class implementations and makefile rules are filled in.
 
 ## Test Case Coverage
 
@@ -50,17 +65,3 @@ echo "3" | ./main    # Borrow a book
 - Waitlist: queue users when a book is unavailable
 - Removing books and users from the library
 - Edge cases: borrowing already-borrowed books, returning non-borrowed books
-
-## Building
-
-Requires a C++17-compatible compiler (GCC 9+ or Clang 10+).
-
-```bash
-# Compile
-g++ -std=c++17 -O2 -Wall -o main main.cpp
-
-# Or with CMake (if CMakeLists.txt is present)
-cmake -B build && cmake --build build
-```
-
-No external libraries required — standard library only.
